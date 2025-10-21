@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATA Chapters - Complete Reference Guide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🛩️ ATA 100 Chapters Reference</h1>
+            <p class="subtitle">Complete Aviation Maintenance Documentation System</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="info-section">
+            <h2>About ATA Chapters</h2>
+            <p>The ATA 100 specification (now iSpec 2200) is a standardized numbering system developed by the Air Transport Association (ATA) for organizing technical documentation for commercial aircraft. This system is used worldwide by airlines, maintenance organizations, and manufacturers to ensure consistent documentation and communication.</p>
+        </div>
+
+        <div class="search-section">
+            <input type="text" id="searchInput" placeholder="Search by chapter number, name, or keyword..." />
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">All Chapters</button>
+                <button class="filter-btn" data-category="systems">Systems</button>
+                <button class="filter-btn" data-category="structure">Structure</button>
+                <button class="filter-btn" data-category="powerplant">Powerplant</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalChapters">100</h3>
+                <p>Total Chapters</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="filteredChapters">100</h3>
+                <p>Showing</p>
+            </div>
+        </div>
+
+        <div id="chaptersContainer" class="chapters-grid">
+            <!-- Chapters will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 ATA Chapters Reference Guide | Based on ATA 100 / iSpec 2200 Standard</p>
+        </div>
+    </footer>
+
+    <script src="ata-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
