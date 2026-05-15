@@ -9,49 +9,90 @@
 <body>
     <header>
         <div class="container">
-            <h1>🛩️ ATA 100 Chapters Reference</h1>
-            <p class="subtitle">Complete Aviation Maintenance Documentation System</p>
+            <h1>🛩️ Aircraft Reference Guide</h1>
+            <p class="subtitle">Aviation Models and Maintenance Documentation</p>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-target="aircraft-view">Aircraft Models</button>
+                <button class="nav-tab" data-target="ata-view">ATA Chapters</button>
+            </div>
         </div>
     </header>
 
     <div class="container">
-        <div class="info-section">
-            <h2>About ATA Chapters</h2>
-            <p>The ATA 100 specification (now iSpec 2200) is a standardized numbering system developed by the Air Transport Association (ATA) for organizing technical documentation for commercial aircraft. This system is used worldwide by airlines, maintenance organizations, and manufacturers to ensure consistent documentation and communication.</p>
-        </div>
+        <!-- Aircraft Models View -->
+        <div id="aircraft-view" class="view-section active">
+            <div class="info-section">
+                <h2>Aircraft Models</h2>
+                <p>Explore a variety of aircraft models, from commercial airliners to military and general aviation planes. Find specifications and details for your favorite aircraft.</p>
+            </div>
 
-        <div class="search-section">
-            <input type="text" id="searchInput" placeholder="Search by chapter number, name, or keyword..." />
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-category="all">All Chapters</button>
-                <button class="filter-btn" data-category="systems">Systems</button>
-                <button class="filter-btn" data-category="structure">Structure</button>
-                <button class="filter-btn" data-category="powerplant">Powerplant</button>
+            <div class="search-section">
+                <input type="text" id="aircraftSearchInput" placeholder="Search by manufacturer, model, or keyword..." />
+                <div class="filter-buttons" id="aircraftFilters">
+                    <button class="filter-btn active" data-category="all">All Aircraft</button>
+                    <button class="filter-btn" data-category="commercial">Commercial</button>
+                    <button class="filter-btn" data-category="military">Military</button>
+                    <button class="filter-btn" data-category="general">General Aviation</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalAircraft">0</h3>
+                    <p>Total Aircraft</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="filteredAircraft">0</h3>
+                    <p>Showing</p>
+                </div>
+            </div>
+
+            <div id="aircraftContainer" class="chapters-grid">
+                <!-- Aircraft will be dynamically loaded here -->
             </div>
         </div>
 
-        <div class="stats">
-            <div class="stat-card">
-                <h3 id="totalChapters">100</h3>
-                <p>Total Chapters</p>
+        <!-- ATA Chapters View -->
+        <div id="ata-view" class="view-section" style="display: none;">
+            <div class="info-section">
+                <h2>About ATA Chapters</h2>
+                <p>The ATA 100 specification (now iSpec 2200) is a standardized numbering system developed by the Air Transport Association (ATA) for organizing technical documentation for commercial aircraft. This system is used worldwide by airlines, maintenance organizations, and manufacturers to ensure consistent documentation and communication.</p>
             </div>
-            <div class="stat-card">
-                <h3 id="filteredChapters">100</h3>
-                <p>Showing</p>
-            </div>
-        </div>
 
-        <div id="chaptersContainer" class="chapters-grid">
-            <!-- Chapters will be dynamically loaded here -->
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="Search by chapter number, name, or keyword..." />
+                <div class="filter-buttons" id="ataFilters">
+                    <button class="filter-btn active" data-category="all">All Chapters</button>
+                    <button class="filter-btn" data-category="systems">Systems</button>
+                    <button class="filter-btn" data-category="structure">Structure</button>
+                    <button class="filter-btn" data-category="powerplant">Powerplant</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalChapters">100</h3>
+                    <p>Total Chapters</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="filteredChapters">100</h3>
+                    <p>Showing</p>
+                </div>
+            </div>
+
+            <div id="chaptersContainer" class="chapters-grid">
+                <!-- Chapters will be dynamically loaded here -->
+            </div>
         </div>
     </div>
 
     <footer>
         <div class="container">
-            <p>&copy; 2025 ATA Chapters Reference Guide | Based on ATA 100 / iSpec 2200 Standard</p>
+            <p>&copy; 2025 Aircraft Reference Guide | Includes ATA 100 / iSpec 2200 Standard Data</p>
         </div>
     </footer>
 
+    <script src="aircraft-data.js"></script>
     <script src="ata-data.js"></script>
     <script src="app.js"></script>
 </body>
