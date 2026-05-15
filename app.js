@@ -1,34 +1,91 @@
 // Application State
-let currentFilter = 'all';
-let searchTerm = '';
+let currentAtaFilter = 'all';
+let ataSearchTerm = '';
+
+let currentAircraftFilter = 'all';
+let aircraftSearchTerm = '';
 
 // DOM Elements
-const searchInput = document.getElementById('searchInput');
+const ataSearchInput = document.getElementById('searchInput');
+const aircraftSearchInput = document.getElementById('aircraftSearchInput');
+
 const chaptersContainer = document.getElementById('chaptersContainer');
-const filterButtons = document.querySelectorAll('.filter-btn');
+const aircraftContainer = document.getElementById('aircraftContainer');
+
+const ataFilterButtons = document.querySelectorAll('#ataFilters .filter-btn');
+const aircraftFilterButtons = document.querySelectorAll('#aircraftFilters .filter-btn');
+
 const filteredChaptersDisplay = document.getElementById('filteredChapters');
+const totalChaptersDisplay = document.getElementById('totalChapters');
+
+const filteredAircraftDisplay = document.getElementById('filteredAircraft');
+const totalAircraftDisplay = document.getElementById('totalAircraft');
+
+const navTabs = document.querySelectorAll('.nav-tab');
+const viewSections = document.querySelectorAll('.view-section');
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', () => {
+    // Set initial totals
+    totalChaptersDisplay.textContent = ataChapters.length;
+    totalAircraftDisplay.textContent = aircraftData.length;
+
     renderChapters(ataChapters);
+    renderAircraft(aircraftData);
+
     initializeEventListeners();
 });
 
 // Initialize Event Listeners
 function initializeEventListeners() {
-    // Search input
-    searchInput.addEventListener('input', (e) => {
-        searchTerm = e.target.value.toLowerCase();
+    // Navigation tabs
+    navTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // Update active tab
+            navTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            // Show corresponding view
+            const targetId = tab.dataset.target;
+            viewSections.forEach(section => {
+                if(section.id === targetId) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // ATA Search input
+    ataSearchInput.addEventListener('input', (e) => {
+        ataSearchTerm = e.target.value.toLowerCase();
         filterAndRenderChapters();
     });
 
-    // Filter buttons
-    filterButtons.forEach(btn => {
+    // Aircraft Search input
+    aircraftSearchInput.addEventListener('input', (e) => {
+        aircraftSearchTerm = e.target.value.toLowerCase();
+        filterAndRenderAircraft();
+    });
+
+    // ATA Filter buttons
+    ataFilterButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            filterButtons.forEach(b => b.classList.remove('active'));
+            ataFilterButtons.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            currentFilter = btn.dataset.category;
+            currentAtaFilter = btn.dataset.category;
             filterAndRenderChapters();
+        });
+    });
+
+    // Aircraft Filter buttons
+    aircraftFilterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            aircraftFilterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentAircraftFilter = btn.dataset.category;
+            filterAndRenderAircraft();
         });
     });
 }
@@ -38,12 +95,12 @@ function filterAndRenderChapters() {
     let filtered = ataChapters;
 
     // Apply category filter
-    if (currentFilter !== 'all') {
-        filtered = filtered.filter(chapter => chapter.category === currentFilter);
+    if (currentAtaFilter !== 'all') {
+        filtered = filtered.filter(chapter => chapter.category === currentAtaFilter);
     }
 
     // Apply search filter
-    if (searchTerm) {
+    if (ataSearchTerm) {
         filtered = filtered.filter(chapter => {
             const searchableText = `
                 ${chapter.number}
@@ -53,12 +110,39 @@ function filterAndRenderChapters() {
                 ${chapter.subChapters.join(' ')}
             `.toLowerCase();
 
-            return searchableText.includes(searchTerm);
+            return searchableText.includes(ataSearchTerm);
         });
     }
 
     renderChapters(filtered);
-    updateStats(filtered.length);
+    updateAtaStats(filtered.length);
+}
+
+// Filter and render aircraft based on current state
+function filterAndRenderAircraft() {
+    let filtered = aircraftData;
+
+    // Apply category filter
+    if (currentAircraftFilter !== 'all') {
+        filtered = filtered.filter(aircraft => aircraft.category === currentAircraftFilter);
+    }
+
+    // Apply search filter
+    if (aircraftSearchTerm) {
+        filtered = filtered.filter(aircraft => {
+            const searchableText = `
+                ${aircraft.manufacturer}
+                ${aircraft.model}
+                ${aircraft.description}
+                ${aircraft.variants.join(' ')}
+            `.toLowerCase();
+
+            return searchableText.includes(aircraftSearchTerm);
+        });
+    }
+
+    renderAircraft(filtered);
+    updateAircraftStats(filtered.length);
 }
 
 // Render chapters to the DOM
@@ -74,6 +158,21 @@ function renderChapters(chapters) {
     }
 
     chaptersContainer.innerHTML = chapters.map(chapter => createChapterCard(chapter)).join('');
+}
+
+// Render aircraft to the DOM
+function renderAircraft(aircrafts) {
+    if (aircrafts.length === 0) {
+        aircraftContainer.innerHTML = `
+            <div class="no-results">
+                <h3>No aircraft found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        `;
+        return;
+    }
+
+    aircraftContainer.innerHTML = aircrafts.map(aircraft => createAircraftCard(aircraft)).join('');
 }
 
 // Create a chapter card HTML
@@ -109,9 +208,48 @@ function createChapterCard(chapter) {
     `;
 }
 
+// Create an aircraft card HTML
+function createAircraftCard(aircraft) {
+    return `
+        <div class="chapter-card" data-aircraft="${aircraft.id}">
+            <div class="chapter-header">
+                <div class="chapter-number">${aircraft.manufacturer}</div>
+                <div class="chapter-title">
+                    <h3>${aircraft.model}</h3>
+                    <span class="chapter-category">${aircraft.category}</span>
+                </div>
+            </div>
+
+            <div class="chapter-description">
+                ${aircraft.description}
+            </div>
+
+            <div class="aircraft-specs">
+                <h4>Specifications:</h4>
+                <ul>
+                    <li><strong>Capacity:</strong> ${aircraft.capacity}</li>
+                    <li><strong>Range:</strong> ${aircraft.range}</li>
+                    <li><strong>Cruise Speed:</strong> ${aircraft.cruiseSpeed}</li>
+                </ul>
+            </div>
+
+            <div class="subchapters">
+                <h4>Variants:</h4>
+                <ul>
+                    ${aircraft.variants.map(variant => `<li>${variant}</li>`).join('')}
+                </ul>
+            </div>
+        </div>
+    `;
+}
+
 // Update statistics display
-function updateStats(filteredCount) {
+function updateAtaStats(filteredCount) {
     filteredChaptersDisplay.textContent = filteredCount;
+}
+
+function updateAircraftStats(filteredCount) {
+    filteredAircraftDisplay.textContent = filteredCount;
 }
 
 // Export functionality for potential future use
@@ -211,9 +349,17 @@ document.addEventListener('keydown', (e) => {
 
     // Escape to clear search
     if (e.key === 'Escape') {
-        searchInput.value = '';
-        searchTerm = '';
-        filterAndRenderChapters();
+        // Clear whichever search is currently visible
+        const activeTab = document.querySelector('.nav-tab.active');
+        if (activeTab.dataset.target === 'ata-view') {
+            ataSearchInput.value = '';
+            ataSearchTerm = '';
+            filterAndRenderChapters();
+        } else {
+            aircraftSearchInput.value = '';
+            aircraftSearchTerm = '';
+            filterAndRenderAircraft();
+        }
     }
 });
 
